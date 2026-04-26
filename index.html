@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى زوزايتي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container" id="page1">
+        <h1 class="neon-text-pink fade-in">أنتِ زهرا.؟</h1>
+        <div class="buttons fade-in-delayed">
+            <button class="neon-btn-blue" onclick="showPage('page2')">نعم</button>
+            <button class="neon-btn-blue" id="noBtn1" onmouseover="moveButton('noBtn1')" ontouchstart="moveButton('noBtn1')">لا</button>
+        </div>
+    </div>
+
+    <div class="container" id="page2" style="display: none;">
+        <h1 class="neon-text-blue fade-in">يمه فديت! </h1>
+        <p class="neon-text-pink fade-in" style="font-size: 1.8rem;">واني موت عليج يعمري.. أنتِ كل حياتي</p>
+        <button class="neon-btn-blue next-btn" onclick="showPage('page3')">التالي</button>
+    </div>
+
+    <div class="container" id="page3" style="display: none;">
+        <div class="rabbit-emoji-card fade-in">
+            <div class="rabbit-emoji">🐰</div>
+            <div class="message-paper-neon">
+                <p>انا اعرف د تعبين بدراستج يبيتي بس اني اعرف انت كدها يعلويتي وغصب عن الناس كلهم انت رح تنجحين وتجيبين معدل عالي موووتت عليجج يزوجتي مححهه فديتج</p>
+            </div>
+        </div>
+        <button class="neon-btn-blue next-btn" onclick="showPage('page4')">التالي</button>
+    </div>
+
+    <div class="container" id="page4" style="display: none;">
+        <h1 class="neon-text-pink fade-in">حبج يمريتي.. تتزوجيني.؟ </h1>
+        <div class="buttons fade-in-delayed">
+            <button class="neon-btn-blue" onclick="showPage('page5')">نعم</button>
+            <button class="neon-btn-blue" id="noBtn2" onmouseover="moveButton('noBtn2')" ontouchstart="moveButton('noBtn2')">لا</button>
+        </div>
+    </div>
+
+    <div class="container" id="page5" style="display: none;">
+        <h1 class="neon-text-blue fade-in">أحلى "نعم" سمعتها بحياتي! ❤️</h1>
+        <p class="neon-text-pink fade-in">مبروك علي أنتِ، ومبروك إلج يزوجتي</p>
+    </div>
+
+    <div id="petals-container"></div>
+
+    <script>
+        let petalsStarted = false; // للتأكد من تشغيل المطر مرة واحدة فقط
+
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.container');
+            pages.forEach(page => page.style.display = 'none');
+            
+            const currentPage = document.getElementById(pageId);
+            currentPage.style.display = 'block';
+
+            // تشغيل مطر البتلات عند الوصول للصفحة الرابعة وعدم إيقافه أبداً
+            if (pageId === 'page4' && !petalsStarted) {
+                startPetals();
+                petalsStarted = true;
+            }
+
+            // مؤقت أزرار "التالي"
+            const nextButtons = currentPage.querySelectorAll('.next-btn');
+            nextButtons.forEach(btn => {
+                btn.style.display = 'none';
+                setTimeout(() => {
+                    btn.style.display = 'inline-block';
+                    btn.classList.add('fade-in');
+                }, 3000);
+            });
+        }
+
+        function moveButton(btnId) {
+            const btn = document.getElementById(btnId);
+            const padding = 20;
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - padding);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - padding);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function startPetals() {
+            const container = document.getElementById('petals-container');
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                petal.style.opacity = Math.random() * 0.7 + 0.3;
+                const size = (Math.random() * 10 + 10) + 'px';
+                petal.style.width = size;
+                petal.style.height = size;
+                container.appendChild(petal);
+                setTimeout(() => { petal.remove(); }, 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
